@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Story 💌</title>
+
+  <style>
+    :root {
+      --accent: #ec2d2d;
+      --bg: #ed76b687;
+      --text: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      transition: opacity 0.6s ease;
+    }
+
+    p {
+      font-size: 1.1em;
+      max-width: 80%;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #ff9999;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.8em;
+      opacity: 0.7;
+    }
+
+    /* Envelopes */
+    .envelope {
+      width: 240px;
+      height: 170px;
+      background: #ff9eb8;
+      position: relative;
+      border-radius: 10px;
+      cursor: pointer;
+      perspective: 1000px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .envelope:hover {
+      transform: translateY(-4px);
+    }
+
+    .flap {
+      width: 100%;
+      height: 100%;
+      background: #ffb6c1;
+      position: absolute;
+      top: 0;
+      left: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 50%);
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Hearts animation */
+    .heart {
+      position: fixed;
+      font-size: 1.5em;
+      pointer-events: none;
+      animation: floatUp 2s ease-out forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-150px) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    /* Containers */
+    #container, #closingEnvelope {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    #container > div {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #closingMessage {
+      display: none;
+      max-width: 80%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Opening Envelope -->
+  <div id="openingEnvelope" class="envelope" onclick="openIntro()">
+    <div class="flap"></div>
+  </div>
+
+  <!-- Main Slideshow Container -->
+  <div id="container">
+    <img id="photo" src="" alt="Our photo" />
+    <p id="message"></p>
+    <div>
+      <button id="backBtn">⬅️ Back</button>
+      <button id="nextBtn">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Closing Envelope -->
+  <div id="closingEnvelope" class="envelope" onclick="openClosing()">
+    <div class="flap"></div>
+  </div>
+
+  <!-- Closing Message -->
+  <div id="closingMessage">
+    <h1>Forever Yours ❤️</h1>
+    <p>
+      Thank you for being my person through everything. Every memory we’ve made means the world to me.  
+      I hope this reminded you just how loved you are.  
+      <br><br>— Your Lemur 🐒
+    </p>
+  </div>
+
+  <footer>Made with ❤️ by your lemur</footer>
+
+  <script>
+    const slides = [
+      { img: "photos/1.jpg", msg: "Our first night together. We didn't know it yet but fate brought us back together at Meetball. We both had our reasons for not going out, but we did. A night I'll never forget." },
+      { img: "photos/2.jpg", msg: "I made you wear a ridiculous bracelet that I made, using green and pink because we both agreed that your favorite color was green. Turns out you were just trying to get in my pants because apparently it's red." },
+      { img: "photos/3.jpg", msg: "You met my friend for the first time! It was really hot that day. That's why we're sweating. A long night... and morning." },
+      { img: "photos/4.jpg", msg: "My favorite memory. Seeing fireworks at my hometown beach, with my first love. I fell so much deeper in love with you. And that's when we gave the nicknames 'dinosaur' and 'lemur'." },
+      { img: "photos/6.jpg", msg: "My favorite photo of you. You got a fresh haircut for me, before I got to California. I remember picking up your call, seeing your face, and falling for you all over again. I never hesitated in my decision to move across the country for you." },
+      { img: "photos/7.jpg", msg: "My first official day in California! I got to experience so many things with you, and there's no one else I'd rather have had all these memories with. That walk back from Pebble Beach was painful in the moment, but looking back at it, it always brings a smile on my face." },
+      { img: "photos/8.jpg", msg: "Your birthday dinner! We make such a hot couple, and this picture really solidified that. Your birthday will always be so special to me because without it, I wouldn't have found my soulmate. I will forever celebrate you." },
+      { img: "photos/10i.jpg", msg: "Our fall festivities that I dragged you too. You made me realize that I do love fall, but I love it more with you. Plus, we got confirmation that my boy is infact a tall king." },
+      { img: "photos/10ii.jpg", msg: "And your girl is a tall queen. You are very welcome." },
+      { img: "photos/11.jpg", msg: "Our first Halloween! Thank you for agreeing to dress up with me, even though you never do for Halloween." },
+      { img: "photos/12.jpg", msg: "Our first Christmas! I look back at that video of us opening our gifts more often than I'd like to admit. It's my comfort video. I hope we can spend another Christmas together, one day." },
+      { img: "photos/13.jpg", msg: "Our first vacation together! I got to meet some of your family members and truly made me feel closer to you. We had so many fun memories from this trip. Our pregames to the after hours - a pretty memorable trip." },
+      { img: "photos/14.jpg", msg: "Our first Valentine's Day! I know you were a little bit disappointed by the day, but genuiunely, I felt so lucky that entire day. The amount of effort you put in, trying to get this day to be perfect for me, didn't go unnoticed. Thank you for this day. I love you." },
+      { img: "photos/15.jpg", msg: "Our best planned trip, if I do say so myself. We got to be tourists for a couple days and explore the beautiful city, and enjoy California... finally. Just kidding. I loved our little roadtrip and every adventure during the trip." },
+      { img: "photos/16.jpg", msg: "Celebrating our meet-iversary... kind of. A simple celebration, we were out for a drink or two and left early for some tacos. I much rather get food and cuddle with you than stay out at a bar or club. You really changed me and I don't think I can ever go back haha." },
+      { img: "photos/17.jpg", msg: "Our first concert! I really appreciate that you were willing to go to a house concert, even though you don't enjoy that type of music very much. I love love love you. It was another unforgettable night, especially after Broncos. My baby called me first thing in the morning, when I was trying to surprise him with some snacks. Sometimes, I wish I had someone to just talk about how cute you are, because that absolutely made my love for you even bigger, if that was possible." },
+      { img: "photos/18.jpg", msg: "Our most recent trip to Miami. Lots of tears and lots of laughs. But always lots of love." }
+    ];
+
+    const openingEnvelope = document.getElementById("openingEnvelope");
+    const closingEnvelope = document.getElementById("closingEnvelope");
+    const closingMessage = document.getElementById("closingMessage");
+    const container = document.getElementById("container");
+    const photo = document.getElementById("photo");
+    const message = document.getElementById("message");
+    const nextBtn = document.getElementById("nextBtn");
+    const backBtn = document.getElementById("backBtn");
+    let current = 0;
+
+    function openIntro() {
+      openingEnvelope.classList.add("open");
+      createHearts(openingEnvelope);
+      setTimeout(() => {
+        openingEnvelope.style.display = "none";
+        container.style.display = "flex";
+        showSlide(0);
+      }, 1000);
+    }
+
+    function openClosing() {
+      closingEnvelope.classList.add("open");
+      createHearts(closingEnvelope);
+      setTimeout(() => {
+        closingEnvelope.style.display = "none";
+        closingMessage.style.display = "block";
+      }, 1000);
+    }
+
+    function showSlide(index) {
+      const slide = slides[index];
+      photo.style.opacity = 0;
+      message.style.opacity = 0;
+      setTimeout(() => {
+        photo.src = slide.img;
+        message.textContent = slide.msg;
+        photo.style.opacity = 1;
+        message.style.opacity = 1;
+      }, 300);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (current < slides.length - 1) {
+        current++;
+        showSlide(current);
+        createHearts(nextBtn);
+      } else {
+        container.style.display = "none";
+        closingEnvelope.style.display = "block";
+      }
+    });
+
+    backBtn.addEventListener("click", () => {
+      container.style.display = "none";
+      openingEnvelope.style.display = "block";
+      openingEnvelope.classList.remove("open");
+      createHearts(backBtn);
+    });
+
+    function createHearts(el) {
+      for (let i = 0; i < 8; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = ["💖", "💗", "💞", "💕"][Math.floor(Math.random() * 4)];
+        const rect = el.getBoundingClientRect();
+        heart.style.left = rect.left + rect.width / 2 + (Math.random() * 60 - 30) + "px";
+        heart.style.top = rect.top + window.scrollY + "px";
+        heart.style.fontSize = `${1 + Math.random() * 1.5}em`;
+        heart.style.animationDuration = `${1.5 + Math.random()}s`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+  </script>
+</body>
+</html>
